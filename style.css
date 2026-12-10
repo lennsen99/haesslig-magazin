@@ -42,6 +42,7 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1.
 a:hover { color: var(--band); }
 
 :focus-visible { outline: 3px solid var(--band); outline-offset: 3px; }
+main[tabindex="-1"]:focus { outline: none; } /* Ziel des Skip-Links: kein Rahmen um den ganzen Inhalt */
 
 .wrap { max-width: var(--max); margin-inline: auto; padding-inline: var(--pad); }
 
@@ -238,6 +239,24 @@ h2.big { font-size: clamp(3rem, 8cqi, 6.5rem); line-height: 0.95; }
 .shop-table .buy-cell { text-align: right; padding-right: 0; }
 .shop-table .button { padding: 0.4rem 1.1rem; font-size: 0.95rem; white-space: nowrap; }
 
+/* Schmal (unter 32rem passen Titel, Preis und Button nicht nebeneinander):
+   jede Zeile wird ein Block – Titel oben, darunter Preis links und Button rechts. */
+@container screen (max-width: 32rem) {
+  .shop-table, .shop-table tbody { display: block; }
+  .shop-table thead {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  .shop-table tr {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.5rem 1rem;
+    padding: 1.1rem 0; border-bottom: 1px solid var(--hair);
+  }
+  .shop-table tbody tr:first-child { border-top: 1px solid var(--ink); }
+  .shop-table th, .shop-table td { padding: 0; border: 0; }
+  .shop-table tbody th { grid-column: 1 / -1; font-size: 1.3rem; }
+  .shop-table .note-inline { display: block; }
+  .shop-table .buy-cell:empty { display: none; }
+}
+
 .steps { max-width: 42rem; margin: 0 0 1.5rem; padding-left: 1.4rem; }
 .steps li { margin-bottom: 0.5rem; padding-left: 0.25rem; }
 .steps li::marker { color: var(--band); font-weight: 700; }
@@ -412,7 +431,7 @@ h2.big { font-size: clamp(3rem, 8cqi, 6.5rem); line-height: 0.95; }
     overflow-y: auto; overscroll-behavior: contain;
     padding-bottom: 3rem; /* Platz für das Laufband */
     background: var(--bg);
-    scroll-behavior: smooth; scroll-padding-top: 5rem;
+    scroll-behavior: smooth; scroll-padding-top: 6rem; /* höher als die zweizeilige Kopfzeile */
     scrollbar-width: none;
   }
   .screen::-webkit-scrollbar { display: none; }
