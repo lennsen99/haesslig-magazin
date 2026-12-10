@@ -372,7 +372,7 @@ h2.big { font-size: clamp(3rem, 8cqi, 6.5rem); line-height: 0.95; }
 @container screen (max-width: 40rem) {
   .site-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
   .brand img { height: 2rem; }
-  .site-header ul { flex-wrap: nowrap; gap: 0.25rem; }
+  .site-header ul { gap: 0.25rem; } /* darf umbrechen: auf sehr schmalen Bildschirmen sonst seitlich zu breit */
   .site-header nav a { padding: 0.2rem 0.6rem; font-size: 0.8rem; white-space: nowrap; }
 }
 
@@ -421,7 +421,8 @@ h2.big { font-size: clamp(3rem, 8cqi, 6.5rem); line-height: 0.95; }
   }
   .phone {
     position: relative;
-    height: min(94svh, 1776px); aspect-ratio: 871 / 1776;
+    /* so groß wie möglich, aber nie breiter als das Fenster */
+    width: min(96vw, calc(94svh * 871 / 1776), 871px); aspect-ratio: 871 / 1776;
     background: url("images/apple-iphone-se-black-portrait.png") center / 100% 100% no-repeat;
     transform: translateZ(0); /* fixierte Elemente (Laufband) bleiben im Gerät */
   }
@@ -458,4 +459,18 @@ h2.big { font-size: clamp(3rem, 8cqi, 6.5rem); line-height: 0.95; }
 
 @media (prefers-reduced-motion: reduce) {
   .screen { scroll-behavior: auto; }
+}
+
+/* Auf dem Handy (schmal) und in niedrigen Fenstern (das Gerätebild wäre dort zu klein,
+   der Bildschirm schmaler als ca. 18rem): statt des Gerätebilds nur ein 5px schwarzer Rand,
+   höchstens 30rem breit und mittig. */
+@media (max-width: 40rem), (max-height: 45rem) {
+  html, body { height: 100%; height: 100dvh; }
+  .phone {
+    width: min(100%, 30rem); height: 100%; aspect-ratio: auto;
+    background: #000;
+  }
+  .screen { inset: 5px; width: auto; height: auto; }
+  .ticker, .phone > .lightbox { left: 5px; right: 5px; bottom: 5px; }
+  .phone > .lightbox { top: 5px; }
 }
