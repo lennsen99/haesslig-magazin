@@ -422,7 +422,7 @@ h2.big { font-size: clamp(3rem, 8cqi, 6.5rem); line-height: 0.95; }
   .phone {
     position: relative;
     height: min(94svh, 1776px); aspect-ratio: 871 / 1776;
-    background: url("apple-iphone-se-black-portrait.png") center / 100% 100% no-repeat;
+    background: url("images/apple-iphone-se-black-portrait.png") center / 100% 100% no-repeat;
     transform: translateZ(0); /* fixierte Elemente (Laufband) bleiben im Gerät */
   }
   .screen {
