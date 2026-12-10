@@ -17,7 +17,7 @@
   --wash: #f0efea;
 
   --font: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
-  --pad: clamp(1.25rem, 4vw, 3rem);
+  --pad: clamp(1.25rem, 4cqi, 3rem);
   --max: 80rem;
 }
 
@@ -69,7 +69,7 @@ a:hover { color: var(--band); }
 }
 
 .brand { display: block; line-height: 0; text-decoration: none; }
-.brand img { height: 2.5rem; width: auto; max-width: 60vw; }
+.brand img { height: 2.5rem; width: auto; max-width: 60cqi; }
 
 .site-header ul { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
 .site-header nav a {
@@ -83,15 +83,15 @@ a:hover { color: var(--band); }
 /* ---------- Typografie ---------- */
 
 h1, h2, h3 { margin: 0; line-height: 1; letter-spacing: -0.04em; font-weight: 300; }
-h1 { font-size: clamp(3rem, 12.5vw, 11rem); }
-h2 { font-size: clamp(2.1rem, 5vw, 4.25rem); line-height: 1.02; }
+h1 { font-size: clamp(3rem, 12.5cqi, 11rem); }
+h2 { font-size: clamp(2.1rem, 5cqi, 4.25rem); line-height: 1.02; }
 h3 { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; margin: 1.75rem 0 0.4rem; }
 
-h2.big { font-size: clamp(3rem, 8vw, 6.5rem); line-height: 0.95; }
+h2.big { font-size: clamp(3rem, 8cqi, 6.5rem); line-height: 0.95; }
 
-.eyebrow { margin: 0 0 0.75rem; font-size: clamp(1.2rem, 2.2vw, 1.6rem); font-weight: 400; letter-spacing: -0.02em; color: var(--band); }
+.eyebrow { margin: 0 0 0.75rem; font-size: clamp(1.2rem, 2.2cqi, 1.6rem); font-weight: 400; letter-spacing: -0.02em; color: var(--band); }
 
-.lead { font-size: clamp(1.25rem, 2.4vw, 1.7rem); line-height: 1.35; letter-spacing: -0.015em; max-width: 46rem; font-weight: 300; }
+.lead { font-size: clamp(1.25rem, 2.4cqi, 1.7rem); line-height: 1.35; letter-spacing: -0.015em; max-width: 46rem; font-weight: 300; }
 .lead strong { font-weight: 600; }
 
 .prose p { max-width: 42rem; margin: 0 0 1.2rem; }
@@ -119,28 +119,28 @@ h2.big { font-size: clamp(3rem, 8vw, 6.5rem); line-height: 0.95; }
 
 /* ---------- Startseite ---------- */
 
-.hero { padding-block: clamp(2rem, 6vw, 4.5rem) clamp(2rem, 5vw, 3.5rem); overflow-wrap: anywhere; }
+.hero { padding-block: clamp(2rem, 6cqi, 4.5rem) clamp(2rem, 5cqi, 3.5rem); overflow-wrap: anywhere; }
 .hero h1 span { color: var(--soft); }
 .hero-sub {
-  margin: 0.5rem 0 0 clamp(0rem, 6vw, 6rem);
-  font-size: clamp(1.5rem, 6.4vw, 5.5rem); font-weight: 300; font-style: italic;
+  margin: 0.5rem 0 0 clamp(0rem, 6cqi, 6rem);
+  font-size: clamp(1.5rem, 6.4cqi, 5.5rem); font-weight: 300; font-style: italic;
   letter-spacing: -0.04em; line-height: 1.05;
 }
 .hero .lead { margin: 2.5rem 0 0; }
 
-.latest { padding-block: clamp(1.5rem, 4vw, 3rem) clamp(3rem, 7vw, 5.5rem); }
+.latest { padding-block: clamp(1.5rem, 4cqi, 3rem) clamp(3rem, 7cqi, 5.5rem); }
 .latest-inner { display: grid; gap: 2rem var(--pad); align-items: center; }
-@media (min-width: 52rem) { .latest-inner { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); } }
+@container screen (min-width: 52rem) { .latest-inner { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); } }
 .latest-cover { display: block; text-decoration: none; }
 .latest-meta { margin: 1.25rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem 0.9rem; align-items: center; color: var(--soft); }
 .latest-blurb { max-width: 32rem; margin: 1.25rem 0 0; font-size: 1.15rem; }
 
 /* ---------- Abschnitte (Überschrift links, Inhalt rechts) ---------- */
 
-.section { padding-block: clamp(3rem, 7vw, 6rem); border-top: 1px solid var(--hair); }
+.section { padding-block: clamp(3rem, 7cqi, 6rem); border-top: 1px solid var(--hair); }
 .section > h2 { margin-bottom: 1.5rem; }
 
-@media (min-width: 56rem) {
+@container screen (min-width: 56rem) {
   .section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 0 var(--pad); align-items: start; }
   .section > h2 { grid-column: 1; margin-bottom: 0; }
   .section > :not(h2) { grid-column: 2; }
@@ -180,15 +180,15 @@ h2.big { font-size: clamp(3rem, 8vw, 6.5rem); line-height: 0.95; }
 
 /* ---------- Ausgabenseiten ---------- */
 
-.issue-head { padding-block: clamp(2rem, 6vw, 4rem) 2rem; }
+.issue-head { padding-block: clamp(2rem, 6cqi, 4rem) 2rem; }
 .crumb { margin: 0 0 1.25rem; }
 .crumb a { display: inline-block; padding: 0.15rem 0.9rem; border: 1px solid var(--ink); border-radius: 999px; font-size: 0.9rem; text-decoration: none; }
 .crumb a:hover { background: var(--pop); color: var(--ink); }
-.issue-head h1 { font-size: clamp(3rem, 12vw, 9rem); }
+.issue-head h1 { font-size: clamp(3rem, 12cqi, 9rem); }
 .issue-meta { margin: 1.25rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; color: var(--soft); }
 
-.issue-body { display: grid; gap: 2rem var(--pad); padding-bottom: clamp(2.5rem, 6vw, 4rem); }
-@media (min-width: 56rem) { .issue-body.has-credits { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; } }
+.issue-body { display: grid; gap: 2rem var(--pad); padding-bottom: clamp(2.5rem, 6cqi, 4rem); }
+@container screen (min-width: 56rem) { .issue-body.has-credits { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; } }
 
 .epigraph { margin: 0 0 1.75rem; padding: 0.25rem 0 0.25rem 1.1rem; border-left: 4px solid var(--pop); color: var(--soft); font-style: italic; }
 .epigraph p { margin: 0.2rem 0; }
@@ -200,7 +200,7 @@ h2.big { font-size: clamp(3rem, 8vw, 6.5rem); line-height: 0.95; }
 .credits div + div { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--hair); }
 .credits dt { font-size: 0.85rem; color: var(--soft); margin-bottom: 0.2rem; }
 .credits dd { margin: 0; }
-@media (min-width: 56rem) { .credits { position: sticky; top: 5rem; } }
+@container screen (min-width: 56rem) { .credits { position: sticky; top: 5rem; } }
 
 .gallery { columns: 3 16rem; column-gap: 1rem; }
 .shot {
@@ -215,13 +215,13 @@ h2.big { font-size: clamp(3rem, 8vw, 6.5rem); line-height: 0.95; }
   display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
   padding-block: 2rem 3rem; border-top: 1px solid var(--hair);
 }
-.issue-nav a { display: block; text-decoration: none; font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 300; letter-spacing: -0.03em; padding: 0.5rem 0; }
+.issue-nav a { display: block; text-decoration: none; font-size: clamp(1.5rem, 3cqi, 2.25rem); font-weight: 300; letter-spacing: -0.03em; padding: 0.5rem 0; }
 .issue-nav a span { display: block; font-size: 0.9rem; font-weight: 400; letter-spacing: 0; color: var(--soft); }
 .issue-nav .next { text-align: right; margin-left: auto; }
 
 /* ---------- Unterseiten ---------- */
 
-.page-head { padding-block: clamp(2.5rem, 7vw, 5rem) 2.5rem; }
+.page-head { padding-block: clamp(2.5rem, 7cqi, 5rem) 2.5rem; }
 .page-head h1 { margin-bottom: 1.5rem; }
 
 .people { display: grid; gap: 0 var(--pad); grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); margin: 0; padding: 0; list-style: none; }
@@ -249,8 +249,8 @@ h2.big { font-size: clamp(3rem, 8vw, 6.5rem); line-height: 0.95; }
 .box p { margin: 0.4rem 0 0; }
 .nowrap { white-space: nowrap; }
 
-.legal { max-width: 48rem; padding-block: clamp(2.5rem, 7vw, 5rem) 3rem; }
-.legal h1 { font-size: clamp(2.75rem, 9vw, 6rem); margin-bottom: 1.75rem; }
+.legal { max-width: 48rem; padding-block: clamp(2.5rem, 7cqi, 5rem) 3rem; }
+.legal h1 { font-size: clamp(2.75rem, 9cqi, 6rem); margin-bottom: 1.75rem; }
 .legal h2 { font-size: 1.75rem; margin: 3rem 0 0.5rem; padding-top: 1.5rem; border-top: 1px solid var(--hair); }
 .legal p { margin: 0 0 1rem; }
 
@@ -316,11 +316,11 @@ h2.big { font-size: clamp(3rem, 8vw, 6.5rem); line-height: 0.95; }
 
 .band a:hover { color: var(--pop); }
 
-.hero { display: grid; gap: 1.5rem var(--pad); align-items: center; padding-block: clamp(1.5rem, 5vw, 3.5rem); overflow-wrap: normal; }
-@media (min-width: 52rem) { .hero { grid-template-columns: auto minmax(0, 1fr); } }
+.hero { display: grid; gap: 1.5rem var(--pad); align-items: center; padding-block: clamp(1.5rem, 5cqi, 3.5rem); overflow-wrap: normal; }
+@container screen (min-width: 52rem) { .hero { grid-template-columns: auto minmax(0, 1fr); } }
 .hero-logo { margin: 0; line-height: 0; font-size: 1rem; letter-spacing: 0; }
-.hero-logo img { width: clamp(13rem, 38vw, 28rem); height: auto; }
-.hero-sub { margin: 0; font-size: clamp(1.4rem, 4vw, 3rem); }
+.hero-logo img { width: clamp(13rem, 38cqi, 28rem); height: auto; }
+.hero-sub { margin: 0; font-size: clamp(1.4rem, 4cqi, 3rem); }
 .hero .lead { margin: 1.25rem 0 0; }
 
 .facts { display: grid; gap: 1.25rem 2rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); margin: 1.75rem 0; padding: 0; }
@@ -350,7 +350,7 @@ h2.big { font-size: clamp(3rem, 8vw, 6.5rem); line-height: 0.95; }
 .form input:focus-visible, .form textarea:focus-visible { outline: 3px solid var(--band); outline-offset: 2px; }
 .form .botcheck { position: absolute; left: -9999px; }
 
-@media (max-width: 40rem) {
+@container screen (max-width: 40rem) {
   .site-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
   .brand img { height: 2rem; }
   .site-header ul { flex-wrap: nowrap; gap: 0.25rem; }
@@ -364,8 +364,8 @@ h2.big { font-size: clamp(3rem, 8vw, 6.5rem); line-height: 0.95; }
 .video-wrap { max-width: 26rem; }
 .video-wrap video { width: 100%; height: auto; display: block; background: var(--wash); }
 #magazine .cards { grid-column: 1 / -1; }
-@media (min-width: 40rem) { #magazine .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 56rem) {
+@container screen (min-width: 40rem) { #magazine .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container screen (min-width: 56rem) {
   #magazine { display: block; }
   #magazine > h2 { margin-bottom: 2rem; }
   #magazine .cards { grid-template-columns: repeat(5, minmax(0, 1fr)); }
@@ -385,3 +385,40 @@ h2.big { font-size: clamp(3rem, 8vw, 6.5rem); line-height: 0.95; }
 .popup .button-line:hover { background: var(--band-ink); color: var(--band); }
 .band .button.button-line { background: transparent; color: var(--band-ink); border-color: var(--band-ink); }
 .band .button.button-line:hover { background: var(--band-ink); color: var(--band); border-color: var(--band-ink); }
+
+/* ---------- iPhone-Rahmen: die ganze Seite sitzt im Bildschirm ----------
+   .phone trägt das Gerätebild, .screen ist der Bildschirm (750 × 1334 px bei 61/219 px
+   im 871 × 1776 px großen PNG). Layout-Abfragen richten sich nach der Breite von .screen
+   (@container screen), nicht nach dem Fenster. Auf kleinen Bildschirmen entfällt der Rahmen. */
+
+.screen { container: screen / inline-size; }
+
+/* @media (min-width: 40rem) and (min-height: 30rem) { */
+  html { height: 100%; scroll-padding-top: 0; }
+  body {
+    height: 100%; padding: 0; overflow: hidden;
+    display: grid; place-items: center;
+    background: var(--wash);
+  }
+  .phone {
+    position: relative;
+    height: min(94svh, 1776px); aspect-ratio: 871 / 1776;
+    background: url("apple-iphone-se-black-portrait.png") center / 100% 100% no-repeat;
+    transform: translateZ(0); /* fixierte Elemente (Laufband) bleiben im Gerät */
+  }
+  .screen {
+    position: absolute;
+    left: 7.0034%; top: 12.3311%; width: 86.1079%; height: 75.1126%;
+    overflow-y: auto; overscroll-behavior: contain;
+    padding-bottom: 3rem; /* Platz für das Laufband */
+    background: var(--bg);
+    scroll-behavior: smooth; scroll-padding-top: 5rem;
+    scrollbar-width: none;
+  }
+  .screen::-webkit-scrollbar { display: none; }
+  .ticker { left: 7.0034%; right: 6.8886%; bottom: 12.5563%; font-size: 0.85rem; height: 2.2rem; line-height: 2.1rem; }
+/* } */
+
+@media (prefers-reduced-motion: reduce) {
+  .screen { scroll-behavior: auto; }
+}
