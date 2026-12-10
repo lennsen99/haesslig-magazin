@@ -438,6 +438,24 @@ h2.big { font-size: clamp(3rem, 8cqi, 6.5rem); line-height: 0.95; }
   .ticker { left: 7.0034%; right: 6.8886%; bottom: 12.5563%; font-size: 0.85rem; height: 2.2rem; line-height: 2.1rem; }
 /* } */
 
+/* Bildansicht im Gerät: deckt genau den Bildschirm ab (gleiche Maße wie .screen) */
+.phone > .lightbox {
+  position: fixed; z-index: 40;
+  inset: 12.3311% 6.8886% 12.5563% 7.0034%;
+  width: auto; height: auto;
+  padding: 3.25rem 0.75rem 3.75rem;
+  background: rgb(20, 20, 18); /* ohne ::backdrop dahinter: deckend statt 94 % */
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  overscroll-behavior: contain;
+}
+.phone > .lightbox img { max-width: 100%; max-height: 100%; }
+.phone > .lightbox button { padding: 0.35rem 0.9rem; font-size: 0.85rem; }
+.phone > .lightbox .lb-close { top: 0.75rem; right: 0.75rem; }
+.phone > .lightbox .lb-prev, .phone > .lightbox .lb-next { top: auto; bottom: 0.75rem; transform: none; }
+.phone > .lightbox .lb-prev { left: 0.75rem; }
+.phone > .lightbox .lb-next { right: 0.75rem; }
+.phone > .lightbox .lb-count { margin: 0; bottom: 1.2rem; font-size: 0.8rem; }
+
 @media (prefers-reduced-motion: reduce) {
   .screen { scroll-behavior: auto; }
 }

@@ -4,7 +4,11 @@
 (function () {
   'use strict';
 
-  var lb = null, lbImg, lbCount, liste = [], index = 0, titel = '';
+  // Die Bildansicht liegt im iPhone-Rahmen (.phone) über dem Bildschirm, nicht über dem ganzen Fenster.
+  // Deshalb show() statt showModal(): Sperren der Seite (inert), Esc und Fokus-Rückgabe übernimmt das Skript.
+  var lb = null, lbImg, lbCount, liste = [], index = 0, titel = '', ausloeser = null;
+  var rahmen = document.querySelector('.phone');
+  var bildschirm = document.querySelector('.screen');
 
   function bauen() {
     lb = document.createElement('dialog');
@@ -16,19 +20,42 @@
       '<img alt="">' +
       '<button type="button" class="lb-next" aria-label="Nächstes Bild">Weiter</button>' +
       '<p class="lb-count" aria-live="polite"></p>';
-    document.body.appendChild(lb);
+    (rahmen || document.body).appendChild(lb);
     lbImg = lb.querySelector('img');
     lbCount = lb.querySelector('.lb-count');
 
-    lb.querySelector('.lb-close').addEventListener('click', function () { lb.close(); });
+    lb.querySelector('.lb-close').addEventListener('click', schliessen);
     lb.querySelector('.lb-prev').addEventListener('click', function () { zeigen(index - 1); });
     lb.querySelector('.lb-next').addEventListener('click', function () { zeigen(index + 1); });
-    lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
+    lb.addEventListener('click', function (e) { if (e.target === lb) schliessen(); });
     lb.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowLeft') zeigen(index - 1);
       if (e.key === 'ArrowRight') zeigen(index + 1);
+      if (e.key === 'Escape') { e.preventDefault(); schliessen(); }
     });
-    lb.addEventListener('close', function () { document.body.style.overflow = ''; });
+    lb.addEventListener('close', aufraeumen); // falls der Dialog anders geschlossen wird
+  }
+
+  function schliessen() {
+    if (lb.open) lb.close();
+    aufraeumen();
+  }
+
+  // Seite wieder freigeben und Fokus zurück aufs angeklickte Foto; mehrfacher Aufruf schadet nicht.
+  function aufraeumen() {
+    document.body.style.overflow = '';
+    if (bildschirm) bildschirm.inert = false;
+    if (ausloeser) { ausloeser.focus(); ausloeser = null; }
+  }
+
+  function oeffnen() {
+    if (rahmen) {
+      if (bildschirm) bildschirm.inert = true;
+      lb.show();
+      lb.querySelector('.lb-close').focus();
+    } else {
+      lb.showModal();
+    }
   }
 
   function zeigen(i) {
@@ -46,8 +73,9 @@
         if (!lb) bauen();
         liste = quellen;
         titel = galerie.getAttribute('data-title') || '';
+        ausloeser = shot;
         document.body.style.overflow = 'hidden';
-        lb.showModal();
+        oeffnen();
         zeigen(n);
       });
     });
