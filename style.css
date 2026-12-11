@@ -297,7 +297,8 @@ h2.big { font-size: clamp(3rem, 8cqi, 6.5rem); line-height: 0.95; }
 .ticker:hover { color: var(--ink); }
 .ticker-track { display: flex; width: max-content; white-space: nowrap; animation: ticker 40s linear infinite; }
 .ticker-track span { padding-right: 1.5rem; }
-.ticker:hover .ticker-track { animation-play-state: paused; }
+/* Anhalten beim Darüberfahren nur mit Maus/Trackpad: auf Touchscreens bleibt :hover nach einem Tippen hängen */
+@media (hover: hover) { .ticker:hover .ticker-track { animation-play-state: paused; } }
 @keyframes ticker { to { transform: translateX(-50%); } }
 
 /* ---------- Lightbox ---------- */
